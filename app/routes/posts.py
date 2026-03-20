@@ -21,7 +21,7 @@ async def read_posts(
         category = await db.scalar(select(Category).where(Category.id == category_id))
         if category is None:
             raise HTTPException(status_code=404, detail="Category not found")
-        query = query.filter(Post.catagory_id == category_id)
+        query = query.filter(Post.category_id == category_id)
     results = await db.scalars(query.offset(skip).limit(limit))
     posts = results.all()
     return schemas.PostsList(posts=[schemas.Post.model_validate(post) for post in posts])

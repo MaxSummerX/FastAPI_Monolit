@@ -10,6 +10,6 @@ class Post(Base):
     id = Column(Integer, primary_key=True)
     title = Column(String, index=True)
     content = Column(String)
-    catagory_id = Column(Integer, ForeignKey("category.id"))
+    category_id = Column(Integer, ForeignKey("categories.id"))
 
-    catagory = relationship("Category", back_populates="posts")
+    category = relationship("Category", back_populates="posts")
